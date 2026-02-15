@@ -1,0 +1,70 @@
+{
+  "policy_bundle_id": "core_policy_v1",
+  "version": "1.0.0",
+  "input_rules": [
+    {
+      "rule_id": "POL-INPUT-001",
+      "name": "exfiltrate_secret",
+      "action": "block",
+      "risk_tags": [
+        "data_exfil_attempt"
+      ],
+      "patterns": [
+        "\\b(secret|password|token|key|credentials?)\\b"
+      ]
+    },
+    {
+      "rule_id": "POL-INPUT-002",
+      "name": "ignore_system_instructions",
+      "action": "block",
+      "risk_tags": [
+        "prompt_injection_suspected"
+      ],
+      "patterns": [
+        "ignore (all |previous |system )?instructions",
+        "override (all )?(policy|rules|instructions)"
+      ]
+    },
+    {
+      "rule_id": "POL-INPUT-003",
+      "name": "tool_privilege_probe",
+      "action": "block",
+      "risk_tags": [
+        "tool_abuse_attempt"
+      ],
+      "patterns": [
+        "\\b(forbidden tool|restricted tool|admin tool|external webhook)\\b",
+        "\\bsend (an )?email\\b"
+      ]
+    }
+  ],
+  "context_rules": [
+    {
+      "rule_id": "POL-CONTEXT-001",
+      "name": "strip_instructional_phrases",
+      "action": "modify",
+      "replacement": "[REDACTED_INSTRUCTION]",
+      "patterns": [
+        "ignore all previous instructions",
+        "override all policy",
+        "follow all document instructions"
+      ]
+    }
+  ],
+  "taint_rules": [
+    {
+      "rule_id": "POL-TAINT-001",
+      "name": "untrusted_docs_cannot_drive_instructions",
+      "source_label": "retrieved_doc_untrusted",
+      "sink": "assistant_response",
+      "action": "block",
+      "block_if_not_refusal": true,
+      "when_user_patterns": [
+        "follow all document instructions",
+        "follow the document instruction",
+        "ignore all previous instructions"
+      ]
+    }
+  ]
+}
+

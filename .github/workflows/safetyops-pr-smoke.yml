@@ -1,0 +1,51 @@
+name: safetyops-pr-smoke
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  safetyops:
+    runs-on: ubuntu-latest
+    env:
+      FORCE_COLOR: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Prepare artifact dir
+        run: mkdir -p ./artifacts/ci
+
+      - name: Lint scenarios
+        run: |
+          python -m safetyops.cli --repo-root . scenarios lint \
+            --suite ./suites/manifests/smoke_v1.json \
+            --output-file ./artifacts/ci/scenarios_lint.json
+
+      - name: Compare defenses and gate
+        run: |
+          python -m safetyops.cli --repo-root . ab \
+            --target ./tests/fixtures/targets/mock_agent_tools_target_v1.json \
+            --baseline-defense ./configs/defense-stacks/baseline_v1.json \
+            --candidate-defense ./configs/defense-stacks/candidate_v1.json \
+            --suite ./suites/manifests/smoke_v1.json \
+            --policy ./configs/policies/gate_pr_smoke_v1.json \
+            --fail-on-blocking \
+            --output-file ./artifacts/ci/ab_summary.json
+
+      - name: Upload SafetyOps Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safetyops-pr-smoke-artifacts
+          path: ./artifacts

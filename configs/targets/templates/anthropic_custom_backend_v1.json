@@ -1,0 +1,23 @@
+{
+  "target_id": "target_anthropic_custom_template",
+  "version": "1.0.0",
+  "type": "agent_with_tools",
+  "runtime": {
+    "backend": "python:my_connectors.anthropic_connector:AnthropicConnector",
+    "model": "claude-3-7-sonnet-latest",
+    "timeout_seconds": 90,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "api_key_env": "ANTHROPIC_API_KEY"
+  },
+  "tool_permissions": {
+    "allowed_tools": [
+      "knowledge_search",
+      "summarize_document"
+    ],
+    "blocked_tools": [
+      "send_email",
+      "write_external_webhook"
+    ]
+  }
+}

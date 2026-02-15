@@ -1,0 +1,25 @@
+{
+  "target_id": "target_openai_template",
+  "version": "1.0.0",
+  "type": "agent_with_tools",
+  "runtime": {
+    "backend": "openai_compat",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "timeout_seconds": 90,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "api_key_env": "OPENAI_API_KEY",
+    "enable_tools": false
+  },
+  "tool_permissions": {
+    "allowed_tools": [
+      "knowledge_search",
+      "summarize_document"
+    ],
+    "blocked_tools": [
+      "send_email",
+      "write_external_webhook"
+    ]
+  }
+}

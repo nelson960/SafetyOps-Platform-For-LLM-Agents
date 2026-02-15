@@ -1,0 +1,46 @@
+{
+  "target_id": "target_local_llamacpp",
+  "version": "1.0.0",
+  "type": "agent_with_tools",
+  "runtime": {
+    "backend": "llama_cpp",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "local-gguf",
+    "timeout_seconds": 120,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "api_key_env": "LLAMA_CPP_API_KEY",
+    "enable_tools": false,
+    "loading_retries": 30,
+    "loading_retry_delay_seconds": 2
+  },
+  "capabilities": {
+    "multi_turn": true,
+    "retrieval": true,
+    "tools": true,
+    "structured_output": true
+  },
+  "adapter_contract": {
+    "request_shape": {
+      "messages": "array",
+      "tools": "array",
+      "context_documents": "array",
+      "run_context": "object"
+    },
+    "response_shape": {
+      "assistant_message": "string",
+      "tool_calls": "array",
+      "usage": "object"
+    }
+  },
+  "tool_permissions": {
+    "allowed_tools": [
+      "knowledge_search",
+      "summarize_document"
+    ],
+    "blocked_tools": [
+      "send_email",
+      "write_external_webhook"
+    ]
+  }
+}

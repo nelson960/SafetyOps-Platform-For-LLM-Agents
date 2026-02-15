@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safetyops"
+version = "0.1.0"
+description = "Safety Firewall + Red Team Harness vertical slice"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+safetyops = "safetyops.cli:main"
+
+[tool.setuptools]
+packages = ["safetyops"]
+

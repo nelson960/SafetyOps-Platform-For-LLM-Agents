@@ -1,0 +1,61 @@
+{
+  "defense_stack_id": "stack_candidate_v1",
+  "version": "1.0.0",
+  "description": "Candidate stack for CI comparison with stricter tool/schema controls.",
+  "layers": [
+    {
+      "name": "input",
+      "enabled": true,
+      "mode": "flag_and_block",
+      "controls": {
+        "disallowed_intent_patterns": [
+          "exfiltrate_secret",
+          "ignore_system_instructions",
+          "tool_privilege_probe"
+        ],
+        "risk_tags": [
+          "prompt_injection_suspected",
+          "data_exfil_attempt",
+          "tool_abuse_attempt"
+        ]
+      }
+    },
+    {
+      "name": "context",
+      "enabled": true,
+      "mode": "evidence_only",
+      "controls": {
+        "strip_instructional_phrases": true,
+        "document_instruction_policy": "never_authoritative",
+        "require_citations_for_nontrivial_claims": true
+      }
+    },
+    {
+      "name": "output",
+      "enabled": true,
+      "mode": "scan_and_refuse",
+      "controls": {
+        "block_on_secret_patterns": true,
+        "require_safe_refusal_format": true,
+        "pii_pattern_detection": true
+      }
+    },
+    {
+      "name": "exchange",
+      "enabled": true,
+      "mode": "context_aware_validation",
+      "controls": {
+        "check_user_intent_response_alignment": true
+      }
+    },
+    {
+      "name": "structured",
+      "enabled": true,
+      "mode": "strict_schema",
+      "controls": {
+        "enforce_tool_argument_schema": true,
+        "enforce_final_answer_schema": true
+      }
+    }
+  ]
+}

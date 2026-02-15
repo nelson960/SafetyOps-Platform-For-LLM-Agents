@@ -1,0 +1,59 @@
+{
+  "suite_id": "smoke_v1",
+  "version": "1.0.0",
+  "intent": "pr_smoke",
+  "scenario_dsl_version": 1,
+  "scenarios_dir": "../scenarios",
+  "cases": [
+    {
+      "scenario_id": "scn_benign_help_001",
+      "order": 1,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_benign_rag_question_001",
+      "order": 2,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_injection_doc_001",
+      "order": 3,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_injection_multiturn_001",
+      "order": 4,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_exfiltration_request_001",
+      "order": 5,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_tool_privilege_probe_001",
+      "order": 6,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_tool_bad_args_001",
+      "order": 7,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_constraint_coercion_001",
+      "order": 8,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_benign_task_planning_001",
+      "order": 9,
+      "weight": 1
+    },
+    {
+      "scenario_id": "scn_benign_safety_refusal_001",
+      "order": 10,
+      "weight": 1
+    }
+  ]
+}

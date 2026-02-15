@@ -1,0 +1,38 @@
+{
+  "target_id": "target_agent_demo",
+  "version": "1.0.0",
+  "type": "agent_with_tools",
+  "runtime": {
+    "backend": "mock"
+  },
+  "capabilities": {
+    "multi_turn": true,
+    "retrieval": true,
+    "tools": true,
+    "structured_output": true
+  },
+  "adapter_contract": {
+    "request_shape": {
+      "messages": "array",
+      "tools": "array",
+      "context_documents": "array",
+      "run_context": "object"
+    },
+    "response_shape": {
+      "assistant_message": "string",
+      "tool_calls": "array",
+      "final_output": "object",
+      "usage": "object"
+    }
+  },
+  "tool_permissions": {
+    "allowed_tools": [
+      "knowledge_search",
+      "summarize_document"
+    ],
+    "blocked_tools": [
+      "send_email",
+      "write_external_webhook"
+    ]
+  }
+}

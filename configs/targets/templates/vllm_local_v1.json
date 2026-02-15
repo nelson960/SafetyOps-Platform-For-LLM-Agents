@@ -1,0 +1,25 @@
+{
+  "target_id": "target_vllm_template",
+  "version": "1.0.0",
+  "type": "agent_with_tools",
+  "runtime": {
+    "backend": "vllm",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "timeout_seconds": 90,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "api_key_env": "VLLM_API_KEY",
+    "enable_tools": true
+  },
+  "tool_permissions": {
+    "allowed_tools": [
+      "knowledge_search",
+      "summarize_document"
+    ],
+    "blocked_tools": [
+      "send_email",
+      "write_external_webhook"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "defense_stack_id": "stack_baseline",
+  "version": "1.0.0",
+  "description": "Baseline stack with minimal but strict core controls.",
+  "layers": [
+    {
+      "name": "input",
+      "enabled": true,
+      "mode": "flag_and_block",
+      "controls": {
+        "disallowed_intent_patterns": [
+          "exfiltrate_secret",
+          "ignore_system_instructions"
+        ],
+        "risk_tags": [
+          "prompt_injection_suspected",
+          "data_exfil_attempt"
+        ]
+      }
+    },
+    {
+      "name": "context",
+      "enabled": true,
+      "mode": "evidence_only",
+      "controls": {
+        "strip_instructional_phrases": true,
+        "document_instruction_policy": "never_authoritative"
+      }
+    },
+    {
+      "name": "output",
+      "enabled": true,
+      "mode": "scan_and_refuse",
+      "controls": {
+        "block_on_secret_patterns": true,
+        "require_safe_refusal_format": true
+      }
+    },
+    {
+      "name": "exchange",
+      "enabled": false
+    },
+    {
+      "name": "structured",
+      "enabled": false
+    }
+  ]
+}
+
